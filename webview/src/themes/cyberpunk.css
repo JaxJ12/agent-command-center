@@ -1,0 +1,116 @@
+/* ============================================================================
+   Theme: Cyberpunk — High contrast neon cyan/amber on pitch black
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+.theme-cyberpunk {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121c;
+  --bg-card: #14141f;
+  --bg-elevated: #1a1a28;
+
+  --text-primary: #e0e0f0;
+  --text-secondary: #8888aa;
+  --text-muted: #555570;
+
+  --accent-primary: #00f0ff;
+  --accent-secondary: #ffb800;
+  --accent-danger: #ff2255;
+  --accent-success: #00ff88;
+  --accent-warning: #ffb800;
+
+  --border-default: rgba(0, 240, 255, 0.15);
+  --border-subtle: rgba(0, 240, 255, 0.08);
+  --border-focus: #00f0ff;
+
+  --status-active: #00ff88;
+  --status-idle: #555570;
+  --status-error: #ff2255;
+  --status-waiting: #ffb800;
+
+  --shadow-card: 0 0 12px rgba(0, 240, 255, 0.08);
+  --shadow-elevated: 0 0 24px rgba(0, 240, 255, 0.12);
+  --blur-amount: 0px;
+  --glow-color: rgba(0, 240, 255, 0.2);
+  --border-radius: 4px;
+
+  --font-primary: 'Rajdhani', 'Segoe UI', sans-serif;
+  --font-mono: 'Share Tech Mono', 'Fira Code', monospace;
+}
+
+/* Neon-edged panels */
+.theme-cyberpunk aside {
+  background: #0c0c14 !important;
+  border-right: 1px solid rgba(0, 240, 255, 0.2) !important;
+  box-shadow: inset -2px 0 12px rgba(0, 240, 255, 0.05);
+}
+
+.theme-cyberpunk header {
+  background: #0c0c14 !important;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.2) !important;
+  box-shadow: inset 0 -2px 12px rgba(0, 240, 255, 0.05);
+}
+
+/* Asymmetric card borders */
+.theme-cyberpunk div[style*="background: var(--bg-card)"] {
+  border: 1px solid rgba(0, 240, 255, 0.12) !important;
+  border-left: 3px solid #00f0ff !important;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+/* Neon glow on headings */
+.theme-cyberpunk h1 {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.theme-cyberpunk h2,
+.theme-cyberpunk h3 {
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
+  letter-spacing: 0.03em;
+}
+
+/* Glitch animation on hover */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 2px); }
+  100% { transform: translate(0); }
+}
+
+.theme-cyberpunk button:hover {
+  animation: glitch 0.3s ease;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), inset 0 0 12px rgba(0, 240, 255, 0.05) !important;
+}
+
+/* Cyberpunk buttons */
+.theme-cyberpunk button {
+  background: rgba(0, 240, 255, 0.05) !important;
+  border: 1px solid rgba(0, 240, 255, 0.25) !important;
+  color: #00f0ff !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Neon grid background */
+.theme-cyberpunk #root {
+  background:
+    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    radial-gradient(ellipse at 20% 80%, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 184, 0, 0.03) 0%, transparent 50%),
+    #0a0a0f;
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Amber accent elements */
+.theme-cyberpunk span[style*="fontWeight: 600"][style*="fontFamily: 'var(--font-mono)"] {
+  color: #ffb800 !important;
+  text-shadow: 0 0 6px rgba(255, 184, 0, 0.3);
+}

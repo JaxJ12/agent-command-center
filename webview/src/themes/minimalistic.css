@@ -1,0 +1,38 @@
+/* ============================================================================
+   Theme: Minimalistic — Clean, flat corporate white/slate
+   ============================================================================ */
+
+.theme-minimalistic {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-danger: #ef4444;
+  --accent-success: #22c55e;
+  --accent-warning: #f59e0b;
+
+  --border-default: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --border-focus: #3b82f6;
+
+  --status-active: #22c55e;
+  --status-idle: #94a3b8;
+  --status-error: #ef4444;
+  --status-waiting: #f59e0b;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --blur-amount: 0px;
+  --glow-color: transparent;
+  --border-radius: 8px;
+
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}

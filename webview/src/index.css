@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   Agent Command Center — Base Styles & CSS Custom Properties
+   ============================================================================ */
+
+/* Default theme variables (Minimalistic) — overridden per-theme in Step 5 */
+:root {
+  /* Surfaces */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  /* Accents */
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-danger: #ef4444;
+  --accent-success: #22c55e;
+  --accent-warning: #f59e0b;
+
+  /* Borders */
+  --border-default: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --border-focus: #3b82f6;
+
+  /* Status Colors */
+  --status-active: #22c55e;
+  --status-idle: #94a3b8;
+  --status-error: #ef4444;
+  --status-waiting: #f59e0b;
+
+  /* Effects */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --blur-amount: 0px;
+  --glow-color: transparent;
+  --border-radius: 8px;
+
+  /* Typography */
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   THEME: Minimalistic — Radically Different (Clean Vector War Room)
+   -------------------------------------------------------------------------- */
+.theme-minimalistic {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --accent-primary: #10b981; /* Emerald */
+  --accent-secondary: #14b8a6;
+  --border-default: #e5e7eb;
+  --border-subtle: #f3f4f6;
+  --shadow-card: none;
+  --shadow-elevated: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   THEME: Retro — Green Phosphor CRT
+   -------------------------------------------------------------------------- */
+.theme-retro {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #0d0d0d;
+  --bg-card: #151515;
+  --bg-elevated: #1a1a1a;
+  --text-primary: #33ff33;
+  --text-secondary: #22cc22;
+  --text-muted: #116611;
+  --accent-primary: #33ff33;
+  --border-default: #116611;
+  --border-subtle: #0a220a;
+  --font-primary: 'VT323', 'IBM Plex Mono', monospace;
+  --font-mono: 'VT323', monospace;
+}
+
+.theme-retro::after {
+  content: " ";
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2000;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* --------------------------------------------------------------------------
+   THEME: Cyberpunk — Neon Night
+   -------------------------------------------------------------------------- */
+.theme-cyberpunk {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0f;
+  --bg-card: #0f0f1a;
+  --bg-elevated: #151525;
+  --text-primary: #00f2ff;
+  --text-secondary: #ff00ff;
+  --text-muted: #4e4e7a;
+  --accent-primary: #00f2ff;
+  --accent-secondary: #ff00ff;
+  --border-default: #00f2ff44;
+  --border-subtle: #ff00ff22;
+  --shadow-elevated: 0 0 15px rgba(0, 242, 255, 0.2);
+  --font-primary: 'Rajdhani', sans-serif;
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Utility: smooth transitions for theme switching */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease, backdrop-filter 0.3s ease !important;
+}

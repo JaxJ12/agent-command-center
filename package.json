@@ -1,0 +1,99 @@
+{
+  "name": "agent-command-center",
+  "displayName": "Agent Command Center",
+  "description": "Human-in-the-Loop (HITL) supervisor and visualizer for AI agent swarms",
+  "version": "0.1.0",
+  "publisher": "agent-command-center",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "ai",
+    "agents",
+    "swarm",
+    "hitl",
+    "human-in-the-loop",
+    "supervisor",
+    "visualizer"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentCommandCenter.openPanel",
+        "title": "Open Agent Command Center",
+        "category": "Agent Command Center"
+      },
+      {
+        "command": "agentCommandCenter.exportAuditLog",
+        "title": "Export Audit Log to CSV",
+        "category": "Agent Command Center"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Command Center",
+      "properties": {
+        "agentCommandCenter.webhookPort": {
+          "type": "number",
+          "default": 4711,
+          "description": "Port for the local webhook listener server"
+        },
+        "agentCommandCenter.autoStartServer": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the webhook server on extension activation"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agent-command-center",
+          "title": "Agent Command Center",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "agent-command-center": [
+        {
+          "type": "webview",
+          "id": "agentCommandCenter.mainView",
+          "name": "Command Center"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "build:webview": "cd webview && npm run build",
+    "build": "npm run compile && npm run build:webview",
+    "lint": "eslint src/",
+    "package": "vsce package",
+    "pretest": "npm run compile"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "sql.js": "^1.11.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

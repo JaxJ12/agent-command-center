@@ -1,0 +1,63 @@
+/* ============================================================================
+   Theme: Glassmorphism — Frosted glass UI cards, dark mesh backgrounds
+   ============================================================================ */
+
+.theme-glassmorphism {
+  --bg-primary: #0f0f23;
+  --bg-secondary: #16163a;
+  --bg-card: rgba(30, 30, 80, 0.4);
+  --bg-elevated: rgba(40, 40, 100, 0.5);
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #a5b4c8;
+  --text-muted: #6b7fa0;
+
+  --accent-primary: #6366f1;
+  --accent-secondary: #a78bfa;
+  --accent-danger: #f87171;
+  --accent-success: #4ade80;
+  --accent-warning: #fbbf24;
+
+  --border-default: rgba(99, 102, 241, 0.15);
+  --border-subtle: rgba(99, 102, 241, 0.08);
+  --border-focus: #6366f1;
+
+  --status-active: #4ade80;
+  --status-idle: #6b7fa0;
+  --status-error: #f87171;
+  --status-waiting: #fbbf24;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --blur-amount: 16px;
+  --glow-color: rgba(99, 102, 241, 0.15);
+  --border-radius: 12px;
+
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Glass card effect */
+.theme-glassmorphism aside,
+.theme-glassmorphism header {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(20, 20, 60, 0.6) !important;
+  border-color: rgba(99, 102, 241, 0.12) !important;
+}
+
+/* Mesh gradient background */
+.theme-glassmorphism #root {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%, rgba(167, 139, 250, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
+    #0f0f23;
+}
+
+/* Frosted cards */
+.theme-glassmorphism div[style*="background: var(--bg-card)"],
+.theme-glassmorphism div[style*="background:var(--bg-card)"] {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
